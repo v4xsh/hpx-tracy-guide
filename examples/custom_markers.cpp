@@ -10,7 +10,7 @@
 // above the timeline in Tracy. HPX_TRACING_MARK_EVENT(name) opens a zone
 // that lasts until the end of the current scope. Use string literals for
 // the names. Both compile with every HPX tracing backend, and do nothing
-// when HPX is built without one.
+// with APEX or when HPX is built without one.
 
 #include <hpx/future.hpp>
 #include <hpx/hpx_main.hpp>

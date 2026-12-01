@@ -148,7 +148,8 @@ the tasks below them.*
 * Tracy builds always store task names. You do not need
   `HPX_WITH_THREAD_DEBUG_INFO`.
 * Tasks that run as stackless threads (`thread_stacksize::nostack`) get no
-  task zone and no fiber row.
+  task zone and no fiber row. Zones that such a task opens itself, for example
+  with `HPX_TRACING_MARK_EVENT`, appear on the worker thread row.
 
 ### Suspension zones
 
@@ -242,7 +243,8 @@ hpx::tracing::frame_mark("step");        // starts a new frame named "step"
 * `hpx::tracing::frame_mark(name)` splits the timeline into frames. Pick the
   frame set `step` in the frame drop-down at the top of the profiler.
 * `HPX_TRACING_MARK_EVENT(name)` opens a zone that ends at the end of the
-  scope. Inside an HPX task, the zone appears on the fiber row of the task.
+  scope. Inside an HPX task, the zone appears on the fiber row of the task, or
+  on the worker thread row if the task is stackless.
 * Use string literals for the names.
 * Both compile with every HPX tracing backend. They do nothing with APEX or
   in an HPX build without a tracing backend.
